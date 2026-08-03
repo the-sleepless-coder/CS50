@@ -30,7 +30,7 @@ unsigned long hash(char* word, int bucket_count)
 
     for(int i=0; word[i]!='\0';i++)
     {
-        h = (h<<5) + h + tolower(word[i]);
+        h = 33 * h + tolower(word[i]);
     }
 
     return h % bucket_count;
@@ -52,6 +52,7 @@ hashtable* create_table(int bucket_count)
 // 리사이징 없는 bucket에 순수 삽입
 void insert_node(hashtable* ht, char *name)
 {
+    // hashtable에 hash값 idx에 맞게 주어진 배열에 노드를 삽입한다.
     unsigned long idx = hash(name, ht->bucket_count);
     node *newnode = malloc(sizeof(node));
 
@@ -69,7 +70,7 @@ void resize(hashtable* ht)
     int old_count = ht->bucket_count;
     node **old_buckets = ht->buckets;
     
-    // bucket *=2의 새로운 크기를 가진 hash table을 구성해준다.
+    // bucket *=2의 새로운 크기를 가진 hash table변수를 초기화해준다.
     int new_count = old_count*2;
     ht-> buckets = malloc(sizeof(node*) * new_count);
     for(int i=0; i<new_count; i++) ht->buckets[i] = NULL;

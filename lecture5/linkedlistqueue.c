@@ -59,7 +59,7 @@ void enqueue(Queue *q, int value)
         q->front = ptr;
         */
     }
-    // 큐가 비어 있지 않다면 가장 마지막에 넣어준다.
+    // 큐가 비어 있지 않다면 가장 마지막에 노드를 넣어준다.
     else{
         q->rear->next = newnode;
         q->rear = newnode;
