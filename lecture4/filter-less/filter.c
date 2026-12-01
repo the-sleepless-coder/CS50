@@ -7,6 +7,9 @@
 int main(int argc, char *argv[])
 {
     // 24bits - 8bits * 3 (2^8 | 2^8 | 2^8)
+    // ./filter -s ./images/stadium.bmp ./images/stadium-sepia.bmp 
+    // filter파일을 실행하고, 주어진 플래그에 맞게 파일을 바꿔라.
+
     // Header 1 , Header 2, Bitmap
     // BITMAPFILEHEADER: type, size, and layout of a file that contains a DIB [device-independent bitmap].
     // BITMAPINFOHEADER: dimensions and color format of a DIB [device-independent bitmap].
@@ -42,6 +45,7 @@ int main(int argc, char *argv[])
     }
 
     // Remember filenames
+    // 변경 대상 파일, 변경 출력 파일
     char *infile = argv[optind];
     char *outfile = argv[optind + 1];
 
@@ -102,6 +106,7 @@ int main(int argc, char *argv[])
     for (int i = 0; i < height; i++)
     {
         // Read row into pixel array
+        // 이미지의 픽셀 값을 행 기준으로 읽어온다.
         fread(image[i], sizeof(RGBTRIPLE), width, inptr);
 
         // Skip over padding
@@ -109,6 +114,8 @@ int main(int argc, char *argv[])
     }
 
     // Filter image
+    // 읽어온 이미지 파일에 대해,
+    // 각 pixel값을 처리해 이미지를 바꾼다.
     switch (filter)
     {
         // Blur

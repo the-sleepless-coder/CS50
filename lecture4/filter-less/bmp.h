@@ -47,6 +47,7 @@ BITMAPINFOHEADER;
 
 // The RGBTRIPLE structure describes a color consisting of relative intensities of
 // red, green, and blue. Adapted from http://msdn.microsoft.com/en-us/library/aa922590.aspx.
+// RGB 숫자를 나타내는 구조체
 
 typedef struct
 {
